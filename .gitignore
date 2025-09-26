@@ -1,0 +1,11 @@
+# Go stuff
+bin/
+*.exe
+*.test
+*.out
+coverage.out
+
+# IDE/editor files
+.vscode/
+.idea/
+*.swp
