@@ -55,3 +55,26 @@ func TestInMemoryCache_Concurrency(t *testing.T) {
 
 	wg.Wait()
 }
+
+/*
+func TestRaceConditionInCache(t *testing.T) {
+	c := &cache{data: make(map[string]interface{})}
+
+	wg := sync.WaitGroup{}
+
+	for i := 0; i < 1000; i++ {
+		wg.Add(2)
+		go func(i int) {
+			defer wg.Done()
+			c.Set(fmt.Sprintf("key%d", i), i)
+		}(i)
+
+		go func(i int) {
+			defer wg.Done()
+			_, _ = c.Get(fmt.Sprintf("key%d", i))
+		}(i)
+	}
+
+	wg.Wait()
+}
+*/

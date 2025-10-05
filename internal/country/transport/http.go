@@ -3,6 +3,8 @@ package transport
 import (
 	"context"
 	"encoding/json"
+	"errors"
+	"log"
 	"net/http"
 
 	countryendpoint "github.com/anilsaini81155/golang-country-search-api/internal/country/endpoint"
@@ -13,7 +15,7 @@ import (
 )
 
 type searchRequest struct {
-	Name string
+	Name string `json:"name"`
 }
 
 type searchResponse struct {
@@ -34,7 +36,11 @@ func makeSearchEndpoint(svc service.CountryService) endpoint.Endpoint {
 
 func decodeSearchRequest(_ context.Context, r *http.Request) (interface{}, error) {
 	name := r.URL.Query().Get("name")
-	return searchRequest{Name: name}, nil
+	log.Println("Received name query param:", name)
+	if name == "" {
+		return nil, errors.New("missing 'name' query parameter")
+	}
+	return countryendpoint.SearchRequest{Name: name}, nil
 }
 
 func encodeResponse(_ context.Context, w http.ResponseWriter, response interface{}) error {
